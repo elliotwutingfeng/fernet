@@ -14,7 +14,7 @@ environment:
   sdk: ^3.13.0
 
 dependencies:
-  cipherlib: ^0.7.2
+  cipherlib: ^0.8.0
 
 dev_dependencies:
   coverage: ^1.15.1
