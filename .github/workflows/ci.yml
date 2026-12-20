@@ -1,6 +1,12 @@
 name: CI
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -8,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
           os: [macos-latest, windows-latest, ubuntu-latest]
-          sdk: ['3.13']
+          sdk: ['3.14']
     runs-on: ${{ matrix.os }}
 
     steps:

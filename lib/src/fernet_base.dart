@@ -88,10 +88,9 @@ class Fernet {
   }
 
   Uint8List _encryptFromParts(Uint8List data, int currentTime, Uint8List iv) {
-    final Uint8List cipherText = AES
-        .pkcs7(_encryptionKey)
-        .cbc(iv)
-        .encrypt(data);
+    final Uint8List cipherText = AES(_encryptionKey)
+        .cbc()
+        .encrypt(data, iv: iv);
     final Uint8List currentTimeBytes = fromBigInt(
       BigInt.from(currentTime),
       msbFirst: true,
@@ -222,10 +221,9 @@ class Fernet {
     final Uint8List iv = data.sublist(9, 25);
     final Uint8List cipherText = data.sublist(25, data.length - 32);
 
-    final Uint8List plaintext = AES
-        .pkcs7(_encryptionKey)
-        .cbc(iv)
-        .decrypt(cipherText);
+    final Uint8List plaintext = AES(_encryptionKey)
+        .cbc()
+        .decrypt(cipherText, iv: iv);
     return plaintext;
   }
 }
